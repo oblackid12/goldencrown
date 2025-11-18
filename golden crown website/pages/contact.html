@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - Inquiry Impor Golden Crown</title>
+    
+    <style>
+        /* ------------------------------------------- */
+        /* FONT DEFINITIONS */
+        /* ------------------------------------------- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
+
+        /* ------------------------------------------- */
+        /* VARIABEL & RESET */
+        /* ------------------------------------------- */
+        :root {
+            --color-dark: #0A0A0A; 
+            --color-gold-light: #FFD700; 
+            --color-gold-main: #C8A35C; 
+            --color-light: #F0EAD6; 
+            --color-secondary-dark: #1A1A1A; 
+
+            --font-heading: 'Playfair Display', serif; 
+            --font-body: 'Montserrat', sans-serif; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-light);
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ------------------------------------------- */
+        /* UTILITY & TYPOGRAPHY */
+        /* ------------------------------------------- */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        .gold-text {
+            color: var(--color-gold-main);
+        }
+
+        .subtitle {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .page-main-title {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--color-light);
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* ------------------------------------------- */
+        /* BUTTONS */
+        /* ------------------------------------------- */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px 10px 10px 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 5px;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn-gold-fill {
+            background-color: var(--color-gold-main);
+            color: var(--color-dark);
+            border: 2px solid var(--color-gold-main);
+        }
+
+        .btn-gold-fill:hover {
+            background-color: var(--color-gold-light);
+            border-color: var(--color-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(200, 163, 92, 0.4); 
+        }
+
+        .btn-contact {
+            border: 1px solid var(--color-gold-main);
+            padding: 8px 15px;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .btn-contact:hover {
+            background-color: var(--color-gold-main);
+            color: var(--color-dark);
+        }
+
+        /* ------------------------------------------- */
+        /* HEADER & FOOTER */
+        /* ------------------------------------------- */
+        .header-main {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(200, 163, 92, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 55px; 
+            margin-right: 12px;
+            filter: drop-shadow(0 0 7px rgba(255, 215, 0, 0.6));
+        }
+
+        .logo h1 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem; 
+            color: var(--color-gold-light);
+            letter-spacing: 1px;
+        }
+
+        .nav-menu ul {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .nav-menu a:hover, .nav-menu .active {
+            color: var(--color-gold-light);
+        }
+
+        .page-hero-small {
+            text-align: center;
+            padding-top: 150px; 
+            padding-bottom: 60px;
+        }
+        
+        .footer-main {
+            text-align: center;
+            padding: 30px 0;
+            background-color: var(--color-secondary-dark);
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            font-size: 0.85rem;
+            color: rgba(240, 234, 214, 0.6);
+        }
+
+        /* ------------------------------------------- */
+        /* CONTACT FORM STYLES */
+        /* ------------------------------------------- */
+        .contact-form-section {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            padding-bottom: 80px;
+        }
+        
+        .form-container {
+            flex: 2;
+            padding: 40px;
+            background-color: var(--color-secondary-dark);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-info {
+            flex: 1;
+            padding: 20px;
+            border-left: 2px solid var(--color-gold-main);
+        }
+        
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            color: var(--color-gold-light);
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+
+        .form-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-gold-light);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-light);
+        }
+        
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(200, 163, 92, 0.3);
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            border-radius: 4px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-family: var(--font-body);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--color-gold-light);
+            outline: none;
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .submit-group {
+            text-align: right;
+            margin-top: 30px;
+        }
+
+        /* ------------------------------------------- */
+        /* MEDIA QUERIES (RESPONSIVENESS) */
+        /* ------------------------------------------- */
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-menu ul {
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+            .page-main-title {
+                font-size: 2.5rem;
+            }
+            .contact-form-section {
+                flex-direction: column;
+            }
+            .form-container, .contact-info {
+                width: 100%;
+            }
+            .contact-info {
+                margin-top: 30px;
+                text-align: center;
+                border-left: none;
+                border-top: 2px solid var(--color-gold-main);
+                padding-top: 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            .page-main-title {
+                font-size: 2rem;
+            }
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+            .submit-group {
+                text-align: center;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+    <header class="header-main">
+        <div class="logo">
+            <img src="assets/img/logo.jpeg" alt="Golden Crown Logo" class="logo-img">
+            <h1>Golden Crown</h1>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="../index.html">Beranda</a></li>
+                <li><a href="../product-detail.html">Katalog</a></li>
+                <li><a href="about.html">Warisan</a></li>
+                <li><a href="certification.html">Kualitas</a></li>
+                <li><a href="contact.html" class="active btn-contact">Hubungi Kami</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+        
+        <section class="page-hero-small">
+            <div class="container">
+                <p class="subtitle gold-text">Exclusive Inquiry</p>
+                <h1 class="page-main-title">KONEKSI MENUJU KEMURNIAN GLOBAL.</h1>
+                <p class="description">Harap isi formulir di bawah ini untuk memulai permintaan impor Anda. Tim spesialis kami akan merespons melalui WhatsApp.</p>
+            </div>
+        </section>
+
+        <section class="contact-form-section container">
+            <div class="form-container">
+                
+                <form id="whatsappForm" class="import-inquiry-form">
+                    
+                    <h2 class="form-title">FORMULIR PERMINTAAN IMPOR</h2>
+
+                    <div class="form-group">
+                        <label for="company_name">Nama Perusahaan/Importir *</label>
+                        <input type="text" id="company_name" name="company_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Korespondensi *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">Negara Tujuan Impor *</label>
+                        <input type="text" id="country" name="country" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product_grade">Grade Produk Diminati *</label>
+                        <select id="product_grade" name="product_grade" required>
+                            <option value="">-- Pilih Grade --</option>
+                            <option value="Royal Clove Reserve">Royal Clove Reserve (Grade Raja)</option>
+                            <option value="The Duke's Selection">The Duke's Selection (Grade Duke)</option>
+                            <option value="The Baron's Powder">The Baron's Powder (Grade Baron)</option>
+                            <option value="mixed">Campuran/Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Estimasi Kuantitas (Metric Ton) *</label>
+                        <input type="number" id="quantity" name="quantity" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Pesan/Kebutuhan Spesial</label>
+                        <textarea id="message" name="message" rows="5"></textarea>
+                    </div>
+
+                    <div class="form-group submit-group">
+                        <button type="submit" class="btn btn-gold-fill">KIRIM PERMINTAAN IMPORT VIA WHATSAPP</button>
+                    </div>
+                </form>
+
+            </div>
+            
+            <div class="contact-info">
+                <h3>Kantor Perwakilan</h3>
+                <p>Jl.Talaga-Bantarujeg</p>
+                <p>Email Impor: <a href="mailto:import@goldencrown.com" class="gold-text">import@goldencrown.com</a></p>
+                <p>Telepon: +62 21 8888 7777</p>
+                
+                <h3 style="margin-top: 30px;">Direct Contact</h3>
+                <a href="https://wa.me/6281321359641" target="_blank" class="btn btn-gold-fill" style="width: 100%; margin: 0;">CHAT WHATSAPP</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer-main">
+        <p>&copy; 2025 Golden Crown Clove. All Rights Reserved. | The Gold Standard of Import Clove.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const whatsappForm = document.getElementById('whatsappForm');
+            // GANTI DENGAN NOMOR WA BISNIS ANDA (termasuk kode negara, misal 628123456789)
+            const whatsappNumber = '6281321359641'; 
+
+            if (whatsappForm) {
+                whatsappForm.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Mencegah form melakukan submit standar
+
+                    // Ambil nilai dari setiap field
+                    const companyName = document.getElementById('company_name').value;
+                    const email = document.getElementById('email').value;
+                    const country = document.getElementById('country').value;
+                    // Ambil teks opsi yang dipilih (bukan value, untuk pesan yang lebih jelas)
+                    const productGradeSelect = document.getElementById('product_grade');
+                    const productGrade = productGradeSelect.options[productGradeSelect.selectedIndex].text;
+                    const quantity = document.getElementById('quantity').value;
+                    const message = document.getElementById('message').value;
+
+                    // Buat template pesan WhatsApp yang terstruktur dan profesional
+                    let waMessage = `👑 *INQUIRY IMPOR BARU: GOLDEN CROWN* 👑\n\n`;
+                    waMessage += `*1. Nama Perusahaan:* ${companyName}\n`;
+                    waMessage += `*2. Email Korespondensi:* ${email}\n`;
+                    waMessage += `*3. Negara Tujuan:* ${country}\n`;
+                    waMessage += `*4. Grade Diminati:* ${productGrade}\n`;
+                    waMessage += `*5. Estimasi Kuantitas (MT):* ${quantity} MT\n\n`;
+                    waMessage += `*Pesan/Kebutuhan Spesial:* \n${message || '(Tidak ada pesan tambahan)'}`;
+                    
+                    const encodedMessage = encodeURIComponent(waMessage);
+                    const waURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                    window.open(waURL, '_blank');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

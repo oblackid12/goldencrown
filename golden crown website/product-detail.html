@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Clove Reserve - Golden Crown Treasury</title>
+    
+    <style>
+        /* ------------------------------------------- */
+        /* FONT DEFINITIONS (@import dari fonts.css) */
+        /* ------------------------------------------- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
+
+        /* ------------------------------------------- */
+        /* VARIABEL & RESET (dari style.css) */
+        /* ------------------------------------------- */
+        :root {
+            /* Palet Warna Bangsawan */
+            --color-dark: #0A0A0A; 
+            --color-gold-light: #FFD700; 
+            --color-gold-main: #C8A35C; 
+            --color-light: #F0EAD6; 
+            --color-secondary-dark: #1A1A1A; 
+
+            /* Font */
+            --font-heading: 'Playfair Display', serif; 
+            --font-body: 'Montserrat', sans-serif; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-light);
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ------------------------------------------- */
+        /* UTILITY & TYPOGRAPHY */
+        /* ------------------------------------------- */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        .gold-text {
+            color: var(--color-gold-main);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--color-gold-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+        }
+
+        .section-title-small {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-gold-light);
+            margin-bottom: 20px;
+        }
+
+        /* ------------------------------------------- */
+        /* BUTTONS */
+        /* ------------------------------------------- */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px 10px 10px 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 5px;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn-gold-fill {
+            background-color: var(--color-gold-main);
+            color: var(--color-dark);
+            border: 2px solid var(--color-gold-main);
+        }
+
+        .btn-gold-fill:hover {
+            background-color: var(--color-gold-light);
+            border-color: var(--color-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(200, 163, 92, 0.4); 
+        }
+
+        .btn-gold-outline {
+            background: transparent;
+            color: var(--color-gold-main);
+            border: 2px solid var(--color-gold-main);
+        }
+
+        .btn-gold-outline:hover {
+            background-color: var(--color-gold-main);
+            color: var(--color-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* ------------------------------------------- */
+        /* HEADER & NAVIGASI (Dengan Logo Lebih Besar) */
+        /* ------------------------------------------- */
+        .header-main {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(200, 163, 92, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            /* PENYESUAIAN LOGO: Lebih Besar */
+            height: 55px; 
+            margin-right: 12px;
+            filter: drop-shadow(0 0 7px rgba(255, 215, 0, 0.6));
+        }
+
+        .logo h1 {
+            font-family: var(--font-heading);
+            /* PENYESUAIAN LOGO: Font Lebih Besar */
+            font-size: 2.2rem; 
+            color: var(--color-gold-light);
+            letter-spacing: 1px;
+        }
+
+        .nav-menu ul {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .nav-menu a:hover, .nav-menu .active {
+            color: var(--color-gold-light);
+        }
+
+        .btn-contact {
+            border: 1px solid var(--color-gold-main);
+            padding: 8px 15px;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .btn-contact:hover {
+            background-color: var(--color-gold-main);
+            color: var(--color-dark);
+        }
+
+        /* ------------------------------------------- */
+        /* PRODUCT DETAIL PAGE (SPECIFIC STYLES) */
+        /* ------------------------------------------- */
+
+        .product-hero-detail {
+            padding-top: 150px; 
+            text-align: center;
+        }
+
+        .product-category {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--color-light);
+            margin-top: 5px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .product-tagline {
+            font-style: italic;
+            color: rgba(240, 234, 214, 0.8);
+            margin-bottom: 40px;
+        }
+
+        /* --- Product Gallery --- */
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .main-image {
+            /* PENYESUAIAN UKURAN FOTO PROFESIONAL */
+            width: 90%; 
+            max-width: 450px; /* UKURAN PROFESIONAL: Tidak terlalu besar */
+            margin-bottom: 20px;
+            
+            /* Efek Premium */
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--color-gold-light); 
+            box-shadow: 0 0 40px rgba(200, 163, 92, 0.4); 
+        }
+        
+        /* Efek Glossy Overlay/Garis Cahaya */
+        .main-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+            opacity: 0.8;
+            mix-blend-mode: screen;
+        }
+
+        .product-main-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: opacity 0.3s ease-in-out; /* Untuk transisi JS */
+        }
+
+        .thumbnail-images {
+            display: flex;
+            gap: 15px;
+        }
+
+        .thumbnail-images img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            cursor: pointer;
+            opacity: 0.6;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .thumbnail-images img:hover, .thumb-active {
+            opacity: 1;
+            border-color: var(--color-gold-light);
+        }
+
+        /* --- Specifications Table --- */
+        .specifications-section {
+            padding: 80px 0;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            font-family: var(--font-body);
+        }
+
+        .spec-table th, .spec-table td {
+            padding: 15px;
+            text-align: left;
+            /* Garis Emas Lebih Kuat */
+            border-bottom: 1px solid var(--color-gold-main); 
+        }
+
+        .spec-table th {
+            background-color: var(--color-secondary-dark);
+            color: var(--color-gold-light);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .spec-table td {
+            color: var(--color-light);
+        }
+
+        .spec-name {
+            font-weight: 600;
+            color: var(--color-gold-main);
+        }
+
+        .cert-note {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        
+        /* --- Other Variants (The Royal Handoff) --- */
+        .variant-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .variant-card {
+            background-color: var(--color-secondary-dark);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 30px; 
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            width: 45%;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .variant-card:hover {
+            box-shadow: 0 0 20px rgba(200, 163, 92, 0.2);
+        }
+        
+        .variant-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Ganti dengan path ke tekstur jika Anda memilikinya */
+            /* background: url('assets/img/pattern-texture.png'); */ 
+            opacity: 0.05; 
+            z-index: 0;
+        }
+        
+        .variant-card h3, .variant-card p, .variant-card a {
+            position: relative; 
+            z-index: 1; 
+        }
+
+        .variant-card h3 {
+            font-family: var(--font-heading);
+            color: var(--color-gold-main);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .closing-cta {
+            text-align: center;
+            padding: 40px;
+            background-color: var(--color-secondary-dark);
+            border-radius: 5px;
+        }
+
+        /* ------------------------------------------- */
+        /* SCROLL REVEAL STYLES (untuk JS) */
+        /* ------------------------------------------- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transition-delay: 0.1s;
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ------------------------------------------- */
+        /* MEDIA QUERIES (RESPONSIVENESS) */
+        /* ------------------------------------------- */
+
+        @media (max-width: 1024px) {
+            .container {
+                width: 95%; 
+            }
+            .product-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-menu {
+                width: 100%;
+            }
+            .nav-menu ul {
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+            .product-title {
+                font-size: 2.5rem;
+            }
+            .thumbnail-images {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            /* Tabel Scrollable di HP */
+            .specifications-section .container {
+                overflow-x: auto; 
+                padding-bottom: 20px;
+            }
+            .spec-table {
+                min-width: 600px;
+            }
+            .variant-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            .variant-card {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-title {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .btn {
+                width: 100%;
+                padding: 10px 20px;
+            }
+        }
+
+    </style>
+    
+    <link rel="icon" href="assets/img/favicon.ico">
+</head>
+<body>
+
+    <header class="header-main">
+        <div class="logo">
+            <img src="assets/img/logo.jpeg" alt="Golden Crown Logo" class="logo-img">
+            <h1>Golden Crown</h1>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="product-detail.html" class="active">Katalog</a></li> 
+                <li><a href="pages/about.html">Warisan</a></li>
+                <li><a href="pages/certification.html">Kualitas</a></li>
+                <li><a href="pages/contact.html" class="btn-contact">Hubungi Kami</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="product-page">
+        
+        <section class="product-hero-detail container">
+            
+            <p class="product-category gold-text">The Clove Treasury</p>
+            <h1 class="product-title">ROYAL CLOVE RESERVE</h1>
+            <p class="product-tagline">Grade Raja: Hanya untuk Perbendaharaan yang Paling Mendambakan. Kemurnian yang Dianugerahkan oleh Para Raja.</p>
+
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img src="assets/img/cengkeh 1.jpeg" alt="Golden Crown Royal Grade Clove" class="product-main-img">
+                </div>
+                <div class="thumbnail-images">
+                    <img src="assets/img/cengkeh 2.jpeg" alt="Close up Clove Bud" class="thumb-active">
+                    <img src="assets/img/cengkeh 3.jpeg" alt="Clove Texture Macro">
+                    <img src="assets/img/cengkeh 1.jpeg" alt="Golden Crown Packaging Sample">
+                </div>
+            </div>
+
+            <div class="product-summary scroll-reveal">
+                <h2 class="section-title-small">Filosofi Royal Reserve</h2>
+                <p>Royal Clove Reserve adalah puncak dari seleksi cengkeh kami, dipilih tangan dari panen terbaik di Indonesia. Ditujukan khusus untuk kebutuhan industri impor yang menuntut kadar minyak atsiri tertinggi dan penampilan visual sempurna. Setiap kuncupnya adalah janji kemurnian, memegang aroma dan potensi yang layak untuk mahkota.</p>
+                <a href="pages/contact.html" class="btn btn-gold-fill">REQUEST PRICE & SAMPLE</a>
+            </div>
+
+        </section>
+
+        <section class="specifications-section dark-bg">
+            <div class="container scroll-reveal">
+                <h2 class="section-title">SPESIFIKASI TEKNIS IMPOR</h2>
+                
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Standar Golden Crown</th>
+                            <th>Metode Uji</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="spec-name">Kadar Air (Moisture Content)</td>
+                            <td class="spec-value">Maks. 8%</td>
+                            <td>ISO 939-1980</td>
+                        </tr>
+                        <tr>
+                            <td class="spec-name">Benda Asing (Foreign Matter)</td>
+                            <td class="spec-value">Maks. 0.25%</td>
+                            <td>Visual/Gravimetri</td>
+                        </tr>
+                        <tr>
+                            <td class="spec-name">Kadar Minyak Atsiri (Oil Content)</td>
+                            <td class="spec-value">Min. 19% (v/w)</td>
+                            <td>Steam Distillation</td>
+                        </tr>
+                        <tr>
+                            <td class="spec-name">Kadar Abu (Total Ash)</td>
+                            <td class="spec-value">Maks. 5%</td>
+                            <td>SNI 01-3703-1995</td>
+                        </tr>
+                        <tr>
+                            <td class="spec-name">Warna</td>
+                            <td class="spec-value">Merah Kecoklatan Keemasan (Uniform)</td>
+                            <td>Visual Inspection</td>
+                        </tr>
+                        <tr>
+                            <td class="spec-name">Origin</td>
+                            <td class="spec-value">Pulau Pilihan Indonesia</td>
+                            <td>Dokumen Traceability</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="cert-note">Semua pengiriman disertai sertifikat analisis lengkap. Lihat selengkapnya di <a href="pages/certification.html" class="gold-text">Halaman Kualitas & Sertifikasi</a>.</p>
+            </div>
+        </section>
+
+        <section class="other-variants container">
+            <h2 class="section-title">VARIAN LAINNYA DALAM PERBENDAHARAAN</h2>
+            
+            <div class="variant-cards">
+                <div class="variant-card scroll-reveal">
+                    <h3>The Duke's Selection</h3>
+                    <p>Pilihan premium untuk pasar massal yang menuntut kualitas unggul dengan harga kompetitif.</p>
+                    <a href="#" class="btn btn-gold-outline">Lihat Detail Grade Duke</a>
+                </div>
+                <div class="variant-card scroll-reveal">
+                    <h3>The Baron's Powder</h3>
+                    <p>Cengkeh bubuk halus dengan retensi aroma maksimal untuk manufaktur makanan dan bumbu.</p>
+                    <a href="#" class="btn btn-gold-outline">Lihat Detail Grade Baron</a>
+                </div>
+            </div>
+            
+            <div class="closing-cta">
+                <p>Siap untuk meningkatkan standar impor Anda? Dapatkan sampel Grade Raja eksklusif hari ini.</p>
+                <a href="pages/contact.html" class="btn btn-gold-fill">HUBUNGI TIM IMPOR</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer-main">
+        <p>&copy; 2025 Golden Crown Clove. All Rights Reserved. | The Gold Standard of Import Clove.</p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

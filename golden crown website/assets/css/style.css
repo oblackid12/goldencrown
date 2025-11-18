@@ -1,0 +1,703 @@
+/* ------------------------------------------- */
+/* 1. VARIABEL & RESET */
+/* ------------------------------------------- */
+
+:root {
+    /* Palet Warna Bangsawan */
+    --color-dark: #0A0A0A; /* Hitam Pekat untuk Background */
+    --color-gold-light: #FFD700; /* Emas Terang untuk Aksen */
+    --color-gold-main: #C8A35C; /* Emas Klasik/Antik */
+    --color-light: #F0EAD6; /* Putih Gading untuk Teks */
+    --color-secondary-dark: #1A1A1A; /* Hitam Sekunder/Card Background */
+
+    /* Font */
+    --font-heading: 'Playfair Display', serif; /* Font untuk Judul, Kesan Klasik */
+    --font-body: 'Montserrat', sans-serif; /* Font untuk Teks, Kesan Modern */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-light);
+    transition: color 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ------------------------------------------- */
+/* 2. UTILITY & TYPOGRAPHY */
+/* ------------------------------------------- */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+.gold-text {
+    color: var(--color-gold-main);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--color-gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    
+    /* Efek Glow Tipis untuk Kesan Mewah */
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+
+/* ------------------------------------------- */
+/* 3. BUTTONS (Aksi Emas) */
+/* ------------------------------------------- */
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 10px 10px 10px 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 5px;
+    transition: all 0.4s ease;
+    letter-spacing: 1px;
+}
+
+.btn-gold-fill {
+    background-color: var(--color-gold-main);
+    color: var(--color-dark);
+    border: 2px solid var(--color-gold-main);
+}
+
+.btn-gold-fill:hover {
+    background-color: var(--color-gold-light);
+    border-color: var(--color-gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(200, 163, 92, 0.4); /* Shadow Emas */
+}
+
+.btn-gold-outline {
+    background: transparent;
+    color: var(--color-gold-main);
+    border: 2px solid var(--color-gold-main);
+}
+
+.btn-gold-outline:hover {
+    background-color: var(--color-gold-main);
+    color: var(--color-dark);
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------------- */
+/* 4. HEADER & NAVIGASI */
+/* ------------------------------------------- */
+
+.header-main {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(0, 0, 0, 0.8); /* Hitam semi-transparan */
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(200, 163, 92, 0.3); /* Garis bawah emas tipis */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+/* ------------------------------------------- */
+/* 4. HEADER & NAVIGASI */
+/* ------------------------------------------- */
+
+.header-main {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(0, 0, 0, 0.8); /* Hitam semi-transparan */
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(200, 163, 92, 0.3); /* Garis bawah emas tipis */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 40px; /* Ukuran Mahkota */
+    margin-right: 10px;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5)); /* Glow pada Logo */
+}
+
+.logo h1 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--color-gold-light);
+    letter-spacing: 1px;
+}
+
+.nav-menu ul {
+    display: flex;
+}
+
+.nav-menu li {
+    margin-left: 30px;
+}
+
+.nav-menu a {
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.nav-menu a:hover, .nav-menu .active {
+    color: var(--color-gold-light);
+}
+
+.btn-contact {
+    border: 1px solid var(--color-gold-main);
+    padding: 8px 15px;
+    border-radius: 3px;
+    transition: all 0.3s;
+}
+
+.btn-contact:hover {
+    background-color: var(--color-gold-main);
+    color: var(--color-dark);
+}
+
+
+/* ------------------------------------------- */
+/* 5. HERO SECTION (Paling Dramatis) */
+/* ------------------------------------------- */
+
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.7) blur(1px); /* Agak gelap dan sedikit blur */
+    z-index: 1;
+}
+
+/* Siluet Mahkota yang Samar */
+.hero-background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../img/bg-crown-silhouette.jpg') no-repeat center center/cover; /* Pastikan gambar ini hitam dengan siluet emas */
+    opacity: 0.2; /* Kunci kesan samar */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Layer gelap tambahan */
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 800px;
+    padding-top: 50px; /* Agar tidak terpotong header */
+}
+
+.hero-content .subtitle {
+    font-family: var(--font-heading);
+    color: var(--color-gold-main);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.main-title {
+    font-family: var(--font-heading);
+    font-size: 5rem; /* Ukuran Font Sangat Besar */
+    font-weight: 900;
+    color: var(--color-light);
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.4); /* Efek glow yang kuat */
+}
+
+.hero-content .description {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    font-weight: 300;
+    max-width: 70%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ------------------------------------------- */
+/* 6. SECTION LEGACY (Warisan Kualitas) */
+/* ------------------------------------------- */
+
+.legacy-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.legacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    text-align: center;
+}
+
+.legacy-item {
+    background-color: var(--color-secondary-dark);
+    padding: 30px;
+    border-radius: 8px;
+    border-top: 3px solid var(--color-gold-main);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.legacy-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(200, 163, 92, 0.2); /* Sentuhan shadow emas saat hover */
+}
+
+.legacy-item .icon {
+    font-size: 2.5rem;
+    color: var(--color-gold-light);
+    margin-bottom: 15px;
+    display: block;
+}
+
+.legacy-item h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--color-gold-main);
+}
+
+/* ------------------------------------------- */
+/* 7. SPOTLIGHT SECTION (Produk Unggulan) */
+/* ------------------------------------------- */
+
+.spotlight-section {
+    background-color: var(--color-dark); /* Agar tetap hitam jika container ada margin */
+    padding: 80px 0;
+    border-top: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.spotlight-product-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-secondary-dark);
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+.product-image-container {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.product-spotlight-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(200, 163, 92, 0.3); /* Light glow pada produk */
+}
+
+.product-details {
+    flex: 1;
+}
+
+.product-details .product-name {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--color-gold-light);
+    margin-bottom: 5px;
+}
+
+.product-details .product-tagline {
+    font-style: italic;
+    color: var(--color-gold-main);
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.product-specs li {
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(240, 234, 214, 0.1);
+}
+
+.product-specs {
+    margin-bottom: 30px;
+    padding-left: 0;
+}
+
+/* ------------------------------------------- */
+/* 8. FOOTER */
+/* ------------------------------------------- */
+
+.footer-main {
+    text-align: center;
+    padding: 30px 0;
+    background-color: var(--color-secondary-dark);
+    border-top: 1px solid rgba(255, 215, 0, 0.1);
+    font-size: 0.85rem;
+    color: rgba(240, 234, 214, 0.6);
+}
+
+/* ------------------------------------------- */
+/* 9. Responsiveness Dasar */
+/* ------------------------------------------- */
+
+@media (max-width: 900px) {
+    .header-main {
+        flex-direction: column;
+        padding: 15px 5%;
+    }
+    
+    .nav-menu ul {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-menu li {
+        margin: 5px 10px;
+    }
+
+    .main-title {
+        font-size: 3rem;
+    }
+
+    .spotlight-product-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .product-image-container {
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+}
+/* --- CSS Tambahan untuk Scroll Reveal Effect --- */
+
+/* State Awal: Elemen Tersembunyi */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px); /* Mulai dari 30px di bawah posisi akhir */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transition-delay: 0.1s; /* Sedikit jeda untuk efek berurutan */
+}
+
+/* State Akhir: Elemen Terlihat */
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Penyesuaian untuk galeri agar transisi terlihat smooth saat diklik */
+.product-main-img {
+    transition: opacity 0.3s ease-in-out;
+}
+/* ================================================= */
+/* 9. MEDIA QUERIES (RESPONSIVENESS) */
+/* ================================================= */
+
+/* --- A. Layar Tablet dan Laptop Kecil (Max Width 1024px) --- */
+@media (max-width: 1024px) {
+    .container {
+        width: 95%; /* Margin lebih kecil di perangkat sedang */
+    }
+
+    /* Penyesuaian Hero Section */
+    .main-title {
+        font-size: 4rem; /* Kurangi ukuran font judul utama */
+    }
+
+    /* Penyesuaian Product Detail: Galeri */
+    .product-gallery {
+        padding: 0 5%;
+    }
+
+    .spec-table th, .spec-table td {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+}
+
+/* --- B. Layar Ponsel (Max Width 768px) --- */
+@media (max-width: 768px) {
+    
+    /* 1. Header dan Navigasi */
+    .header-main {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 5%;
+    }
+
+    .nav-menu {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .nav-menu ul {
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 10px;
+    }
+
+    .nav-menu li {
+        margin-left: 0;
+    }
+    
+    .btn-contact {
+        /* Hapus styling kontak di menu untuk menghemat ruang */
+        border: none;
+        padding: 0;
+        font-size: 0.9rem;
+    }
+
+    /* 2. Hero Section */
+    .hero-content {
+        padding: 0 20px;
+    }
+
+    .main-title {
+        font-size: 2.5rem; /* Ukuran font judul yang nyaman di HP */
+        line-height: 1.2;
+    }
+
+    .hero-content .description {
+        font-size: 1rem;
+        max-width: 100%;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 80%; /* Tombol penuh di layar kecil */
+        margin: 5px 0;
+    }
+
+    /* 3. Legacy Section (Grid menjadi stack) */
+    .legacy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 4. Product Spotlight / Detail Produk */
+    .spotlight-product-card {
+        flex-direction: column;
+    }
+
+    .product-image-container {
+        padding-right: 0;
+        margin-bottom: 25px;
+    }
+    
+    /* Product Detail Page */
+    .product-title {
+        font-size: 2.5rem;
+    }
+    
+    .thumbnail-images {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .thumbnail-images img {
+        width: 70px;
+        height: 70px;
+    }
+
+    /* 5. Specifications Table (Scrollable untuk HP) */
+    .specifications-section .container {
+        overflow-x: auto; /* Memungkinkan tabel di-scroll horizontal */
+        padding-bottom: 20px;
+    }
+
+    .spec-table {
+        min-width: 600px; /* Lebar minimum agar tabel tetap terbaca */
+    }
+
+    /* 6. Contact Form */
+    .contact-form-section {
+        flex-direction: column;
+    }
+    
+    .form-container, .contact-info {
+        width: 100%;
+    }
+
+    .contact-info {
+        margin-top: 40px;
+        text-align: center;
+    }
+}
+
+/* --- C. Layar Ponsel Sangat Kecil (Max Width 480px) --- */
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .btn {
+        width: 100%; /* Tombol memenuhi lebar layar */
+        padding: 10px 20px;
+    }
+
+    .page-hero-small {
+        padding-top: 120px;
+    }
+
+    /* Styling untuk input formulir agar mudah disentuh */
+    .form-group input, .form-group select, .form-group textarea {
+        padding: 12px;
+    }
+}
+.main-image {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--color-gold-light);
+    box-shadow: 0 0 40px rgba(200, 163, 92, 0.4);
+}
+.main-image::before {
+    /* Efek Glossy Overlay/Garis Cahaya */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    opacity: 0.8; 
+    mix-blend-mode: screen;
+}
+.spec-table th, .spec-table td {
+    border-bottom: 1px solid var(--color-gold-main); 
+}
+.variant-card {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 30px; 
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.variant-card::after {
+    /* Efek Tekstur Samara */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Pastikan pattern-texture.png tersedia */
+    background: url('assets/img/cengkeh 1.jpeg'); 
+    opacity: 0.05; 
+    z-index: 0;
+}
+.variant-card h3, .variant-card p, .variant-card a {
+    position: relative; 
+    z-index: 1; 
+}
+/* ------------------------------------------- */
+/* Product Gallery */
+/* ------------------------------------------- */
+
+.product-gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.main-image {
+    /* PENYESUAIAN: Gambar utama tidak terlalu besar */
+    width: 90%; 
+    max-width: 450px; /* UKURAN BARU: Maksimal 450px (sebelumnya 550px) */
+    margin-bottom: 20px;
+    
+    /* Pastikan juga efek border dan shadow dari sebelumnya sudah ada */
+    border: 2px solid var(--color-gold-light); 
+    box-shadow: 0 0 40px rgba(200, 163, 92, 0.4); 
+    
+    /* Dan efek glossy overlay jika sudah ditambahkan: */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek Glossy Overlay (pastikan ini ada jika Anda menginginkannya) */
+.main-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    opacity: 0.8;
+    mix-blend-mode: screen;
+}

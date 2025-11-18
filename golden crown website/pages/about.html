@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warisan Golden Crown - The Legacy</title>
+    
+    <style>
+        /* ------------------------------------------- */
+        /* FONT DEFINITIONS & VARIABLES */
+        /* ------------------------------------------- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
+
+        :root {
+            --color-dark: #0A0A0A; 
+            --color-gold-light: #FFD700; 
+            --color-gold-main: #C8A35C; 
+            --color-light: #F0EAD6; 
+            --color-secondary-dark: #1A1A1A; 
+            --font-heading: 'Playfair Display', serif; 
+            --font-body: 'Montserrat', sans-serif; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--color-dark); color: var(--color-light); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: var(--color-light); transition: color 0.3s ease; }
+        ul { list-style: none; }
+
+        /* ------------------------------------------- */
+        /* UTILITY & TYPOGRAPHY */
+        /* ------------------------------------------- */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 60px 0; }
+        .gold-text { color: var(--color-gold-main); }
+
+        .section-title, .section-title-left {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--color-gold-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .section-title-left { text-align: left; }
+
+        .subtitle { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 10px; letter-spacing: 5px; text-transform: uppercase; }
+        .page-main-title { font-family: var(--font-heading); font-size: 3.5rem; color: var(--color-light); margin-bottom: 20px; line-height: 1.1; text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+
+        /* ------------------------------------------- */
+        /* HEADER & FOOTER (Jalur Logo dan Link Benar) */
+        /* ------------------------------------------- */
+        .header-main { position: fixed; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); z-index: 1000; border-bottom: 1px solid rgba(200, 163, 92, 0.3); }
+        .logo { display: flex; align-items: center; }
+        .logo-img { height: 55px; margin-right: 12px; filter: drop-shadow(0 0 7px rgba(255, 215, 0, 0.6)); }
+        .logo h1 { font-family: var(--font-heading); font-size: 2.2rem; color: var(--color-gold-light); letter-spacing: 1px; }
+        .nav-menu ul { display: flex; }
+        .nav-menu li { margin-left: 30px; }
+        .nav-menu a { text-transform: uppercase; font-size: 0.9rem; font-weight: 400; }
+        .nav-menu a:hover, .nav-menu .active { color: var(--color-gold-light); }
+        .btn-contact { border: 1px solid var(--color-gold-main); padding: 8px 15px; border-radius: 3px; transition: all 0.3s; }
+        .btn-contact:hover { background-color: var(--color-gold-main); color: var(--color-dark); }
+        .page-hero-small { text-align: center; padding-top: 150px; padding-bottom: 60px; }
+        .footer-main { text-align: center; padding: 30px 0; background-color: var(--color-secondary-dark); border-top: 1px solid rgba(255, 215, 0, 0.1); font-size: 0.85rem; color: rgba(240, 234, 214, 0.6); }
+
+        /* ------------------------------------------- */
+        /* ABOUT PAGE SPECIFIC STYLES */
+        /* ------------------------------------------- */
+        .royal-narrative { display: flex; gap: 60px; align-items: center; padding-top: 20px; padding-bottom: 80px; }
+        .narrative-content { flex: 1; }
+        .narrative-image { flex: 1; text-align: center; }
+        .narrative-image img { max-width: 100%; height: auto; border: 3px solid var(--color-gold-main); box-shadow: 0 0 20px rgba(200, 163, 92, 0.4); }
+        .vision-points { display: flex; gap: 30px; margin-top: 30px; }
+        .vision-item h3 { font-family: var(--font-heading); color: var(--color-gold-light); margin-bottom: 10px; font-size: 1.5rem; }
+        
+        .leadership-section { padding: 80px 0; text-align: center; background-color: var(--color-secondary-dark); }
+        .leadership-section .sub-heading { color: rgba(240, 234, 214, 0.8); margin-bottom: 40px; }
+        .leadership-card { max-width: 400px; margin: 0 auto; padding: 30px; border: 1px solid var(--color-gold-main); border-radius: 8px; }
+        .leadership-card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 4px solid var(--color-gold-light); }
+        .leadership-card h3 { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 5px; }
+        .quote { font-style: italic; margin-top: 20px; color: var(--color-gold-main); border-left: 3px solid var(--color-gold-light); padding-left: 15px; text-align: left; margin-left: auto; margin-right: auto; max-width: 300px;}
+
+        /* ------------------------------------------- */
+        /* SCROLL REVEAL STYLES & BUTTONS */
+        /* ------------------------------------------- */
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; transition-delay: 0.1s; }
+        .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+        .btn { display: inline-block; padding: 12px 30px; margin: 10px 10px 10px 0; font-weight: 600; text-transform: uppercase; border-radius: 5px; transition: all 0.4s ease; letter-spacing: 1px; }
+        /* (Styling buttons sama dengan di atas) */
+
+        /* ------------------------------------------- */
+        /* MEDIA QUERIES (RESPONSIVENESS) */
+        /* ------------------------------------------- */
+        @media (max-width: 768px) {
+            .header-main { flex-direction: column; align-items: flex-start; }
+            .nav-menu ul { flex-wrap: wrap; justify-content: space-around; }
+            .page-main-title { font-size: 2.5rem; }
+            .royal-narrative { flex-direction: column; }
+            .vision-points { flex-direction: column; gap: 20px; }
+            .section-title-left { text-align: center; }
+        }
+        @media (max-width: 480px) { .page-main-title { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+    <header class="header-main">
+        <div class="logo">
+            <img src="assets/img/logo.jpeg" alt="Golden Crown Logo" class="logo-img">
+            <h1>Golden Crown</h1>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="../index.html">Beranda</a></li>
+                <li><a href="../product-detail.html">Katalog</a></li>
+                <li><a href="about.html" class="active">Warisan</a></li>
+                <li><a href="certification.html">Kualitas</a></li>
+                <li><a href="contact.html" class="btn-contact">Hubungi Kami</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="about-page">
+        <section class="page-hero-small">
+            <div class="container">
+                <p class="subtitle gold-text">Our Creed</p>
+                <h1 class="page-main-title">A LEGACY FORGED IN PURE EXCELLENCE.</h1>
+                <p class="description">Kami bukan hanya pemasok; kami adalah penjaga standar tertinggi cengkeh Indonesia untuk pasar global.</p>
+            </div>
+        </section>
+
+        <section class="royal-narrative container">
+            <div class="narrative-content scroll-reveal">
+                <h2 class="section-title-left">Asal Usul Mahkota Emas</h2>
+                <p>Kisah Golden Crown berakar dari tradisi berabad-abad dalam memanen rempah-rempah yang disukai raja-raja. Kami mengambil esensi dari warisan ini dan menerapkannya dengan teknologi modern, memastikan setiap kuncup cengkeh yang kami ekspor adalah representasi murni dari kualitas. Komitmen kami adalah **kualitas yang tidak pernah dikompromikan**, karena nama kami adalah janji kemewahan.</p>
+                
+                <div class="vision-points scroll-reveal">
+                    <div class="vision-item">
+                        <h3>Visi Global</h3>
+                        <p>Menjadi sinonim cengkeh premium di setiap benua yang menghargai keunggulan.</p>
+                    </div>
+                    <div class="vision-item">
+                        <h3>Misi Abadi</h3>
+                        <p>Mengintegrasikan praktik berkelanjutan dengan standar pengolahan terbaik dunia.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="narrative-image scroll-reveal">
+                <img src="../assets/img/about-vision.jpg" alt="Visi Golden Crown">
+            </div>
+        </section>
+        
+        <section class="leadership-section">
+            <div class="container scroll-reveal">
+                <h2 class="section-title">KEPEMIMPINAN KAMI</h2>
+                <p class="sub-heading">Pendiri Perusahaan Golden Crown.</p>
+                
+                <div class="leadership-card">
+                    <img src="pages/CEO.jpeg" alt="CEO Profile">
+                    <h3>Mr. Arya Nurfauzi</h3>
+                    <p class="gold-text">Founder & Chief Visionary Officer</p>
+                    <blockquote class="quote">
+                        "Kualitas bukanlah tujuan akhir, melainkan titik awal dari setiap transaksi Golden Crown."
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer-main">
+        <p>&copy; 2025 Golden Crown Clove. All Rights Reserved. | The Gold Standard of Import Clove.</p>
+    </footer>
+
+    <script src="../assets/js/main.js"></script> 
+</body>
+</html>

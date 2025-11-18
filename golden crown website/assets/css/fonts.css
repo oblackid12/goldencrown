@@ -1,0 +1,40 @@
+/* ================================================= */
+/* FONT DEFINITIONS FOR GOLDEN CROWN CATALOG */
+/* ================================================= */
+
+/*
+   CATATAN: 
+   Kami menggunakan Google Fonts untuk kemudahan dan performa. 
+   Font yang dipilih:
+   1. Playfair Display: Font Serif klasik, dramatis, cocok untuk judul bangsawan.
+   2. Montserrat: Font Sans-serif bersih, modern, cocok untuk body text.
+*/
+
+/* ------------------------------------------- */
+/* 1. Playfair Display (Untuk Judul: font-heading) */
+/* ------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+
+/* Gunakan font-family ini di style.css:
+   var(--font-heading): 'Playfair Display', serif; 
+*/
+
+
+/* ------------------------------------------- */
+/* 2. Montserrat (Untuk Body Text: font-body) */
+/* ------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
+
+/* Gunakan font-family ini di style.css:
+   var(--font-body): 'Montserrat', sans-serif; 
+*/
+
+
+/* ------------------------------------------- */
+/* FALLBACKS (Mastikan tampilan tetap baik) */
+/* ------------------------------------------- */
+
+/* Catatan: Karena font ini dimuat via @import, pastikan file ini dipanggil 
+   di index.html, product-detail.html, dan semua halaman pages/*.html
+   bersamaan dengan style.css
+*/

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kualitas & Sertifikasi - Golden Crown Standard</title>
+    
+    <style>
+        /* ------------------------------------------- */
+        /* FONT DEFINITIONS & VARIABLES */
+        /* ------------------------------------------- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
+
+        :root {
+            --color-dark: #0A0A0A; 
+            --color-gold-light: #FFD700; 
+            --color-gold-main: #C8A35C; 
+            --color-light: #F0EAD6; 
+            --color-secondary-dark: #1A1A1A; 
+            --font-heading: 'Playfair Display', serif; 
+            --font-body: 'Montserrat', sans-serif; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--color-dark); color: var(--color-light); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: var(--color-light); transition: color 0.3s ease; }
+        ul { list-style: none; }
+
+        /* ------------------------------------------- */
+        /* UTILITY & TYPOGRAPHY */
+        /* ------------------------------------------- */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 60px 0; }
+        .gold-text { color: var(--color-gold-main); }
+        .section-title { font-family: var(--font-heading); font-size: 2.5rem; text-align: center; margin-bottom: 40px; color: var(--color-gold-light); letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 8px rgba(255, 215, 0, 0.3); }
+        .subtitle { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 10px; letter-spacing: 5px; text-transform: uppercase; }
+        .page-main-title { font-family: var(--font-heading); font-size: 3.5rem; color: var(--color-light); margin-bottom: 20px; line-height: 1.1; text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+
+        /* ------------------------------------------- */
+        /* HEADER & FOOTER */
+        /* ------------------------------------------- */
+        .header-main { position: fixed; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); z-index: 1000; border-bottom: 1px solid rgba(200, 163, 92, 0.3); }
+        .logo { display: flex; align-items: center; }
+        .logo-img { height: 55px; margin-right: 12px; filter: drop-shadow(0 0 7px rgba(255, 215, 0, 0.6)); }
+        .logo h1 { font-family: var(--font-heading); font-size: 2.2rem; color: var(--color-gold-light); letter-spacing: 1px; }
+        .nav-menu ul { display: flex; }
+        .nav-menu li { margin-left: 30px; }
+        .nav-menu a { text-transform: uppercase; font-size: 0.9rem; font-weight: 400; }
+        .nav-menu a:hover, .nav-menu .active { color: var(--color-gold-light); }
+        .btn-contact { border: 1px solid var(--color-gold-main); padding: 8px 15px; border-radius: 3px; transition: all 0.3s; }
+        .btn-contact:hover { background-color: var(--color-gold-main); color: var(--color-dark); }
+        .page-hero-small { text-align: center; padding-top: 150px; padding-bottom: 60px; }
+        .footer-main { text-align: center; padding: 30px 0; background-color: var(--color-secondary-dark); border-top: 1px solid rgba(255, 215, 0, 0.1); font-size: 0.85rem; color: rgba(240, 234, 214, 0.6); }
+
+        /* ------------------------------------------- */
+        /* CERTIFICATION PAGE SPECIFIC STYLES */
+        /* ------------------------------------------- */
+        .compliance-section { padding-top: 80px; padding-bottom: 80px; }
+        .compliance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; text-align: center; }
+        .compliance-item { background-color: var(--color-secondary-dark); padding: 30px; border-radius: 8px; box-shadow: 0 0 15px rgba(200, 163, 92, 0.1); transition: background-color 0.3s; }
+        .compliance-item:hover { background-color: #2a2a2a; }
+        .compliance-item .icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+        .compliance-item h3 { font-family: var(--font-heading); color: var(--color-gold-light); margin-bottom: 10px; font-size: 1.4rem; }
+        
+        .technical-analysis-section { padding: 80px 0; background-color: var(--color-secondary-dark); }
+        .coa-info { max-width: 800px; margin: 0 auto 50px auto; text-align: center; font-size: 1.1rem; }
+        .coa-parameters { display: flex; gap: 40px; justify-content: center; margin-bottom: 50px; }
+        .parameter-card { flex: 1; max-width: 350px; border-left: 3px solid var(--color-gold-main); padding-left: 20px; }
+        .parameter-card h3 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-light); margin-bottom: 10px; }
+        .cta-download { text-align: center; padding: 30px; border: 1px dashed rgba(200, 163, 92, 0.5); margin-top: 40px; }
+        .btn { display: inline-block; padding: 12px 30px; margin: 10px 10px 10px 0; font-weight: 600; text-transform: uppercase; border-radius: 5px; transition: all 0.4s ease; letter-spacing: 1px; }
+        .btn-gold-outline { background: transparent; color: var(--color-gold-main); border: 2px solid var(--color-gold-main); }
+        .btn-gold-outline:hover { background-color: var(--color-gold-main); color: var(--color-dark); transform: translateY(-2px); }
+
+        /* ------------------------------------------- */
+        /* SCROLL REVEAL STYLES & RESPONSIVENESS */
+        /* ------------------------------------------- */
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; transition-delay: 0.1s; }
+        .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .header-main { flex-direction: column; align-items: flex-start; }
+            .nav-menu ul { flex-wrap: wrap; justify-content: space-around; }
+            .page-main-title { font-size: 2.5rem; }
+            .coa-parameters { flex-direction: column; gap: 30px; align-items: center; }
+            .parameter-card { width: 100%; max-width: none; }
+        }
+        @media (max-width: 480px) { .page-main-title { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+    <header class="header-main">
+        <div class="logo">
+            <img src="../assets/img/logo-gold.png" alt="Golden Crown Logo" class="logo-img">
+            <h1>Golden Crown</h1>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="../index.html">Beranda</a></li>
+                <li><a href="../product-detail.html">Katalog</a></li>
+                <li><a href="about.html">Warisan</a></li>
+                <li><a href="certification.html" class="active">Kualitas</a></li>
+                <li><a href="contact.html" class="btn-contact">Hubungi Kami</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="certification-page">
+        <section class="page-hero-small">
+            <div class="container">
+                <p class="subtitle gold-text">Technical Validation</p>
+                <h1 class="page-main-title">STANDAR KUALITAS YANG BERDAULAT.</h1>
+                <p class="description">Golden Crown menjamin setiap kuncup cengkeh melewati validasi teknis yang ketat, memenuhi, dan melampaui regulasi impor internasional.</p>
+            </div>
+        </section>
+
+        <section class="compliance-section container">
+            <h2 class="section-title">KEPATUHAN REGULASI IMPOR GLOBAL</h2>
+            
+            <div class="compliance-grid">
+                <div class="compliance-item scroll-reveal">
+                    <span class="icon gold-text">⚙️</span>
+                    <h3>ISO 22000 (Food Safety)</h3>
+                    <p>Sistem manajemen keamanan pangan komprehensif, mencakup seluruh rantai pasokan kami.</p>
+                </div>
+                <div class="compliance-item scroll-reveal">
+                    <span class="icon gold-text">🌿</span>
+                    <h3>Organik & Bebas Pestisida</h3>
+                    <p>Komitmen pada praktik pertanian berkelanjutan. Pengujian residu pihak ketiga memastikan produk kami bersih.</p>
+                </div>
+                <div class="compliance-item scroll-reveal">
+                    <span class="icon gold-text">🔬</span>
+                    <h3>HACCP Certified</h3>
+                    <p>Setiap titik kritis kontrol diidentifikasi dan dikelola untuk menghilangkan risiko bahaya.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="technical-analysis-section">
+            <div class="container">
+                <h2 class="section-title gold-text">SERTIFIKAT ANALISIS (COA)</h2>
+                
+                <div class="coa-info scroll-reveal">
+                    <p>Setiap pengiriman Golden Crown disertai dengan **Certificate of Analysis (COA)** yang dikeluarkan oleh laboratorium independen terakreditasi.</p>
+                </div>
+
+                <div class="coa-parameters">
+                    <div class="parameter-card scroll-reveal">
+                        <h3><span class="gold-text">1.</span> Kadar Minyak Atsiri</h3>
+                        <p>Parameter kritis yang menentukan kekuatan dan kualitas aroma. Kami menjamin kadar di atas standar pasar.</p>
+                    </div>
+                    <div class="parameter-card scroll-reveal">
+                        <h3><span class="gold-text">2.</span> Benda Asing & Impuritas</h3>
+                        <p>Kami memiliki toleransi terendah untuk benda asing, jauh di bawah batas regulasi impor umum, menjamin kemurnian.</p>
+                    </div>
+                    <div class="parameter-card scroll-reveal">
+                        <h3><span class="gold-text">3.</span> Traceability (Ketertelusuran)</h3>
+                        <p>Setiap batch dapat dilacak kembali ke lokasi panen spesifik di Indonesia, memastikan rantai pasokan yang terpercaya.</p>
+                    </div>
+                </div>
+                
+                <div class="cta-download">
+                    <p>Lihat contoh dokumen COA standar kami.</p>
+                    <a href="assets/docs/sample_coa.pdf" class="btn btn-gold-outline" download>DOWNLOAD SAMPLE COA</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-main">
+        <p>&copy; 2025 Golden Crown Clove. All Rights Reserved. | The Gold Standard of Import Clove.</p>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
